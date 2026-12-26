@@ -14,7 +14,7 @@ base_options = python.BaseOptions(model_asset_path = str(MODEL_PATH))
 options = mp.tasks.vision.HandLandmarkerOptions(
     base_options= base_options,
     running_mode=mp.tasks.vision.RunningMode.VIDEO,
-    min_hand_detection_confidence=0.7,
+    min_hand_detection_confidence=0.4,
     min_tracking_confidence=0.7,
     num_hands = 2
     )

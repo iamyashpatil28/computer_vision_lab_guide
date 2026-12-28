@@ -15,7 +15,7 @@ options = mp.tasks.vision.HandLandmarkerOptions(
     base_options= base_options,
     running_mode=mp.tasks.vision.RunningMode.VIDEO,
     min_hand_detection_confidence=0.4,
-    min_tracking_confidence=0.7,
+    min_tracking_confidence=0.4,
     num_hands = 2
     )
 detector = mp.tasks.vision.HandLandmarker.create_from_options(options)
@@ -49,7 +49,7 @@ def draw_landmarks(img,detection_results):
     return img_copy
 
 
-def detect_hands(image):
+def detect_hands(image,ts_ms):
     rgb = cv2.cvtColor(image,cv2.COLOR_BGR2RGB)
     img = mp.Image(image_format=mp.ImageFormat.SRGB,data = rgb)
 
@@ -58,7 +58,7 @@ def detect_hands(image):
 
     return cv2.cvtColor(drawn_image,cv2.COLOR_RGB2BGR)
 
-
+'''
 cap = cv2.VideoCapture(0)
 
 while cap.isOpened():
@@ -70,7 +70,7 @@ while cap.isOpened():
         last_ts = ts_ms
 
         frame = cv2.flip(frame, 1)
-        frame = detect_hands(frame)
+        frame = detect_hands(frame,ts_ms)
         cv2.imshow('img',frame) #shows image on screen
 
         key = cv2.waitKey(1) #1 mean wait for 1 ms after every frame
@@ -80,3 +80,4 @@ while cap.isOpened():
         break
 cap.release()
 cv2.destroyAllWindows()
+'''
